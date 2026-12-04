@@ -50,7 +50,7 @@
 
   function waUygula(num) {
     if (!num) return;
-    document.querySelectorAll('[data-wa]').forEach(a => { const msg = a.dataset.waMsg || WHATSAPP_MESAJ; a.href = `https://wa.me/${num}?text=${encodeURIComponent(msg)}`; a.target = '_blank'; a.rel = 'noopener'; });
+    document.querySelectorAll('[data-wa]').forEach(a => { const msg = a.dataset.waMsg || WHATSAPP_MESAJ; a.href = `https://wa.me/${a.dataset.waTel || num}?text=${encodeURIComponent(msg)}`; a.target = '_blank'; a.rel = 'noopener'; });
     const n = num.replace(/^90/, '0');
     document.querySelectorAll('[data-wa-num]').forEach(el => el.textContent = n.replace(/(\d{4})(\d{3})(\d{2})(\d{2})/, '$1 $2 $3 $4'));
   }

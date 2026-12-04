@@ -60,11 +60,20 @@
   .bub { max-width: 82%; padding: 8px 12px; border-radius: 14px; font-size: 13.5px; line-height: 1.45; white-space: pre-wrap; word-break: break-word; } .bub.u { align-self: flex-start; background: #fff; border: 1px solid var(--line); border-bottom-left-radius: 4px; } .bub.a { align-self: flex-end; background: var(--blue); color: var(--blue-ink); border-bottom-right-radius: 4px; } .bub.p { align-self: flex-end; background: var(--green); color: var(--green-ink); border-bottom-right-radius: 4px; } .bub .m { display: block; font-size: 11px; opacity: .65; margin-top: 3px; } .bub.sys { align-self: center; background: transparent; color: var(--muted); font-size: 12px; font-style: italic; }
   .wa-send { display: flex; gap: 8px; align-items: flex-end; margin-top: 10px; } .wa-send textarea { min-height: 44px; }
   .hidden { display: none !important; }
+  .seans-kart { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 10px; margin-bottom: 16px; }
+  .sk { background: #fff; border: 1px solid var(--line); border-radius: 16px; padding: 12px 14px; cursor: pointer; } .sk.on { border-color: var(--navy); box-shadow: 0 0 0 1px var(--navy) inset; } .sk.pasif { opacity: .55; }
+  .sk .t { font-size: 12.5px; color: var(--muted); } .sk b { display: block; font-size: 15px; font-weight: 500; margin: 2px 0 8px; }
+  .sk .bar2 { height: 6px; border-radius: 6px; background: #EFEFEC; overflow: hidden; } .sk .bar2 i { display: block; height: 100%; background: var(--navy); border-radius: 6px; } .sk.full .bar2 i { background: #C2412F; }
+  .sk .n { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; color: var(--ink-2); }
+  .st-Telefon, .st-Seans { background: var(--blue); color: var(--blue-ink); } .st-Katıldı, .st-Kesin { background: var(--green); color: var(--green-ink); } .st-Katılmadı, .st-Olumsuz, .st-İptal { background: var(--coral); color: var(--coral-ink); } .st-Sonuç, .st-Görüşme { background: var(--lilac); color: var(--lilac-ink); } .st-Bekleme { background: #EFEFEC; color: var(--ink-2); }
+  .seans-tab td input, .seans-tab td select { min-width: 0; padding: 6px 8px; } .seans-tab td { padding: 6px; } .seans-tab [data-k=id] { width: 64px; } .seans-tab [data-k=sinif] { width: 64px; }
+  .drawer.genis { width: min(900px, 100%); }
+
   @media (max-width: 760px) { .top { height: auto; min-height: 56px; flex-wrap: wrap; padding: 8px 12px; row-gap: 6px; } .brand small { display: none; } th:nth-child(5), td:nth-child(5), th:nth-child(6), td:nth-child(6) { display: none; } .grid2 { grid-template-columns: 1fr; } .kv { grid-template-columns: 1fr; gap: 2px; } .tabs button { padding: 0 10px; } }
 </style>
 </head>
 <body>
-<div class="top"><div class="brand"><img src="assets/brand/sk-logo.svg" alt="">SK Fen Bilimleri <small>Kayıt paneli</small></div><div class="tabs hidden" id="tabs"><button class="on" data-t="liste" type="button">Başvurular</button><button data-t="wa" type="button">WhatsApp <span class="badge hidden" id="waBadge">0</span></button><button data-t="rapor" type="button">Rapor</button></div><div><span class="small muted hidden" id="kim"></span> <button class="btn ghost small hidden" id="cikis" type="button">Çıkış</button></div></div>
+<div class="top"><div class="brand"><img src="assets/brand/sk-logo.svg" alt="">SK Fen Bilimleri <small>Kayıt paneli</small></div><div class="tabs hidden" id="tabs"><button class="on" data-t="liste" type="button">Başvurular</button><button data-t="wa" type="button">WhatsApp <span class="badge hidden" id="waBadge">0</span></button><button data-t="burs" type="button">Bursluluk</button><button data-t="rapor" type="button">Rapor</button></div><div><span class="small muted hidden" id="kim"></span> <button class="btn ghost small hidden" id="cikis" type="button">Çıkış</button></div></div>
 
 <div class="login" id="login">
   <h1>Kayıt paneli</h1><p>Kullanıcı adı ve şifrenizle girin.</p>
@@ -82,6 +91,12 @@
   </div>
   <div id="wa" class="hidden"><div class="bar"><input id="waq" placeholder="Ad veya numara ara…"><button class="chip" id="waBekleyen" type="button">Sadece bekleyenler</button><button class="btn ghost small" id="waYenile" type="button">Yenile</button><span class="status" id="waDurum"></span></div><div class="wa-list" id="waListe"></div></div>
   <div id="rapor" class="hidden"><div class="rep" id="repGrid"></div></div>
+  <div id="burs" class="hidden">
+    <div class="seans-kart" id="bSeans"></div>
+    <div class="bar"><input id="bq" placeholder="Öğrenci, veli, telefon, okul, no ara…"><select id="bsinif"><option value="">Tüm sınıflar</option></select><select id="bseans"><option value="">Tüm seanslar</option></select><select id="batanan"><option value="">Tüm kayıt uzmanları</option><option value="-">Atanmamış</option></select><button class="chip" id="btakip" type="button">Takibi gelenler</button><button class="btn ghost small" id="byenile" type="button">Yenile</button><button class="btn ghost small yonetici hidden" id="bcsv" type="button">CSV indir</button><button class="btn ghost small" id="byoklama" type="button">Yoklama listesi</button><button class="btn ghost small yonetici hidden" id="bseansDuzen" type="button">Seansları düzenle</button><span class="status" id="bdurum"></span></div>
+    <div class="chips" id="bchips"></div>
+    <div id="btablo"></div>
+  </div>
 </div>
 
 <div class="scrim" id="scrim"></div>
@@ -89,7 +104,7 @@
 
 <script>
 (() => {
-  const SERVIS = 'https://sk-whatsapp-asistan.skfenbilimleri.workers.dev';
+  const SERVIS = ['localhost', '127.0.0.1'].includes(location.hostname) ? (new URLSearchParams(location.search).get('servis') === 'test' ? 'https://sk-whatsapp-asistan-test.skfenbilimleri.workers.dev' : 'http://localhost:8787') : 'https://sk-whatsapp-asistan.skfenbilimleri.workers.dev';
   const $ = s => document.querySelector(s);
   const esc = v => String(v == null ? '' : v).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const S = { token: sessionStorage.getItem('sk_crm_token') || '', kim: sessionStorage.getItem('sk_crm_kim') || '', ekip: [], durumlar: [], kayitlar: [], durumF: '' };
@@ -115,7 +130,7 @@
   };
   $('#ks').addEventListener('keydown', e => { if (e.key === 'Enter') $('#gir').click(); });
   $('#cikis').onclick = cikis;
-  $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#tabs .on').classList.remove('on'); b.classList.add('on'); ['liste', 'wa', 'rapor'].forEach(t => $('#' + t).classList.toggle('hidden', b.dataset.t !== t)); if (b.dataset.t === 'rapor') rapor(); if (b.dataset.t === 'wa') waYukle(); });
+  $('#tabs').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; $('#tabs .on').classList.remove('on'); b.classList.add('on'); ['liste', 'wa', 'rapor', 'burs'].forEach(t => $('#' + t).classList.toggle('hidden', b.dataset.t !== t)); if (b.dataset.t === 'rapor') rapor(); if (b.dataset.t === 'burs') bursYukle(); if (b.dataset.t === 'wa') waYukle(); });
 
   async function basla() {
     $('#login').classList.add('hidden'); $('#app').classList.remove('hidden'); $('#tabs').classList.remove('hidden'); $('#cikis').classList.remove('hidden');
@@ -153,7 +168,7 @@
 
   // ---- Detay çekmecesi ----
   const dr = $('#drawer'), scrim = $('#scrim');
-  const kapat = () => { dr.classList.remove('open'); scrim.classList.remove('on'); };
+  const kapat = () => { dr.classList.remove('open', 'genis'); scrim.classList.remove('on'); };
   scrim.onclick = kapat; document.addEventListener('keydown', e => { if (e.key === 'Escape') kapat(); });
   async function ac(no) {
     dr.innerHTML = '<p class="muted">Yükleniyor…</p>'; dr.classList.add('open'); scrim.classList.add('on');
@@ -230,6 +245,96 @@
       $('#repGrid').innerHTML = `<div class="card"><h3>Toplam başvuru</h3><div class="big">${r.toplam}</div><div class="muted small">Son 30 gün: ${r.son30} · Kayıt dönüşümü: ${r.toplam ? Math.round(100 * (r.durum['Kayıt'] || 0) / r.toplam) : 0}%</div></div><div class="card"><h3>Huni</h3>${huni}</div>${kart('Programa göre', r.program)}${kart('Kayıt uzmanına göre', r.atanan)}${kart('Kaynağa göre', r.kaynak)}${kart('Aya göre', r.ay)}`;
     } catch (e) { $('#repGrid').innerHTML = `<p class="status err">${esc(e.message)}</p>`; }
   }
+
+  // ---- Bursluluk ----
+  const B = { ozet: null, kayitlar: [], durumF: '', seansF: '', takip: false };
+  const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
+  const sTarih = s => { const [y, a, g] = String(s.tarih).split('-').map(Number); return `${g} ${AYLAR[a - 1]} · ${String(s.saat).replace(':', '.')}`; };
+  const seansAd = id => { const s = B.ozet && B.ozet.seanslar.find(x => x.id === id); return s ? `${sTarih(s)} · ${s.sinif}. sınıf` : (id || '—'); };
+  const bDurum = (cls, msg) => { const d = $('#bdurum'); d.className = 'status ' + cls; d.textContent = msg; };
+  async function bursYukle() {
+    bDurum('', 'Yükleniyor…');
+    try {
+      B.ozet = await api('/crm/burs/ozet');
+      document.querySelectorAll('#burs .yonetici').forEach(x => x.classList.toggle('hidden', !B.ozet.yonetici));
+      const bs = $('#bseans'), cs = bs.value; bs.innerHTML = '<option value="">Tüm seanslar</option>' + B.ozet.seanslar.map(s => `<option value="${esc(s.id)}">${esc(sTarih(s))} · ${esc(s.sinif)}. sınıf</option>`).join(''); bs.value = B.seansF || cs;
+      const sn = $('#bsinif'), c2 = sn.value; sn.innerHTML = '<option value="">Tüm sınıflar</option>' + ['5', '6', '7', '8', '9', '10', '11'].map(x => `<option value="${x}">${x}. sınıf</option>`).join(''); sn.value = c2;
+      const ba = $('#batanan'), c3 = ba.value; ba.innerHTML = '<option value="">Tüm kayıt uzmanları</option><option value="-">Atanmamış</option>' + S.ekip.map(e => `<option value="${esc(e)}">${esc(e)}</option>`).join(''); ba.value = c3;
+      $('#bSeans').innerHTML = B.ozet.seanslar.map(s => { const y = s.kontenjan ? Math.min(100, Math.round(100 * s.dolu / s.kontenjan)) : 100; return `<div class="sk ${B.seansF === s.id ? 'on' : ''} ${s.dolu >= s.kontenjan ? 'full' : ''} ${s.aktif ? '' : 'pasif'}" data-s="${esc(s.id)}"><div class="t">${s.sinif}. sınıf${s.aktif ? '' : ' · kapalı'}</div><b>${esc(sTarih(s))}</b><div class="bar2"><i style="width:${y}%"></i></div><div class="n"><span>${s.dolu} / ${s.kontenjan}</span><span>${s.bekleyen ? s.bekleyen + ' bekleyen' : ''}</span></div></div>`; }).join('');
+      await bursListe();
+    } catch (e) { bDurum('err', e.message); }
+  }
+  async function bursListe() {
+    const p = new URLSearchParams(); const q = $('#bq').value.trim(); if (q) p.set('q', q); if ($('#bsinif').value) p.set('sinif', $('#bsinif').value); if (B.seansF) p.set('seans', B.seansF); if (B.durumF) p.set('durum', B.durumF); if ($('#batanan').value) p.set('atanan', $('#batanan').value);
+    if (B.takip) p.set('takip', new Date().toLocaleDateString('sv-SE', { timeZone: 'Europe/Istanbul' }));
+    try {
+      const j = await api('/crm/burs/liste?' + p); B.kayitlar = j.kayitlar;
+      const ds = B.ozet.durum_sayilari, top = Object.values(ds).reduce((a, b) => a + b, 0);
+      $('#bchips').innerHTML = `<button class="chip ${B.durumF ? '' : 'on'}" data-d="" type="button">Tümü <b>${top}</b></button>` + B.ozet.durumlar.map(d => `<button class="chip ${B.durumF === d ? 'on' : ''}" data-d="${esc(d)}" type="button">${esc(d)} <b>${ds[d] || 0}</b></button>`).join('');
+      $('#btablo').innerHTML = !B.kayitlar.length ? '<div class="empty">Bu filtrelere uyan başvuru yok.</div>' : `<div style="overflow-x:auto"><table><thead><tr><th>No</th><th>Öğrenci</th><th>Veli</th><th>Seans</th><th>Durum</th><th>Okul</th><th>Kayıt uzmanı</th><th>Takip</th></tr></thead><tbody>` +
+        B.kayitlar.map(k => `<tr class="row" data-no="${esc(k.no)}"><td class="small muted">${esc(k.no)}<br>${esc(tarihTR(k.olusturma))}</td><td><b>${esc(k.ogrenci_adi)}</b><br><span class="small muted">${esc(k.sinif)}. sınıf${k.donem ? ' · ' + esc(k.donem) : ''}</span></td><td>${esc(k.veli_adi)}<br><span class="small muted">${esc(k.telefon)}${k.tel_dogrulandi ? ' ✓' : ''}</span></td><td class="small">${esc(seansAd(k.seans_id))}${k.bekleme ? '<br><b>bekleme listesi</b>' : ''}</td><td><span class="${stCls(k.durum)}">${esc(k.durum)}</span>${k.not_sayisi ? ' <span class="small muted">· ' + k.not_sayisi + ' not</span>' : ''}</td><td class="small">${esc(k.okul)}${k.kaynak ? '<br><span class="muted">' + esc(k.kaynak) + '</span>' : ''}</td><td>${esc(k.atanan || '—')}</td><td class="small">${esc(k.sonraki_takip || '')}</td></tr>`).join('') + '</tbody></table></div>';
+      bDurum('', B.kayitlar.length + ' kayıt');
+    } catch (e) { bDurum('err', e.message); }
+  }
+  $('#bSeans').addEventListener('click', e => { const c = e.target.closest('.sk'); if (!c) return; B.seansF = B.seansF === c.dataset.s ? '' : c.dataset.s; $('#bseans').value = B.seansF; document.querySelectorAll('#bSeans .sk').forEach(x => x.classList.toggle('on', x.dataset.s === B.seansF)); bursListe(); });
+  $('#bseans').onchange = () => { B.seansF = $('#bseans').value; document.querySelectorAll('#bSeans .sk').forEach(x => x.classList.toggle('on', x.dataset.s === B.seansF)); bursListe(); };
+  $('#bchips').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; B.durumF = c.dataset.d; bursListe(); });
+  $('#bq').addEventListener('input', () => { clearTimeout(B.t); B.t = setTimeout(bursListe, 350); });
+  $('#bsinif').onchange = bursListe; $('#batanan').onchange = bursListe; $('#byenile').onclick = bursYukle;
+  $('#btakip').onclick = () => { B.takip = !B.takip; $('#btakip').classList.toggle('on', B.takip); bursListe(); };
+  $('#btablo').addEventListener('click', e => { const r = e.target.closest('tr.row'); if (r) bursAc(r.dataset.no); });
+  $('#bcsv').onclick = async () => {
+    try { const r = await fetch(SERVIS + '/crm/burs/disa' + (B.seansF ? '?seans=' + encodeURIComponent(B.seansF) : ''), { headers: { 'x-token': S.token } }); if (!r.ok) throw new Error((await r.json().catch(() => ({}))).hata || 'İndirilemedi');
+      const a = document.createElement('a'); a.href = URL.createObjectURL(await r.blob()); a.download = 'sk-bursluluk' + (B.seansF ? '-' + B.seansF : '') + '.csv'; a.click(); } catch (e) { bDurum('err', e.message); }
+  };
+  $('#byoklama').onclick = async () => {
+    if (!B.seansF) { bDurum('err', 'Önce yukarıdan bir seans seçin.'); return; }
+    try { const j = await api('/crm/burs/liste?sira=ad&seans=' + encodeURIComponent(B.seansF)); const l = j.kayitlar.filter(k => !k.bekleme && k.durum !== 'İptal');
+      const w = window.open('', '_blank'); if (!w) { bDurum('err', 'Açılır pencere engellendi.'); return; }
+      w.document.write(`<!doctype html><meta charset="utf-8"><title>Yoklama · ${esc(seansAd(B.seansF))}</title><style>body{font:13px -apple-system,Helvetica,sans-serif;margin:24px}h1{font-size:18px;margin:0 0 4px}table{width:100%;border-collapse:collapse;margin-top:12px}th,td{border:1px solid #ccc;padding:6px 8px;text-align:left}th{background:#f3f3f0}td.i{width:110px}</style><h1>SK Fen Bilimleri · Bursluluk yoklama listesi</h1><div>${esc(seansAd(B.seansF))} · ${l.length} öğrenci</div><table><thead><tr><th>#</th><th>No</th><th>Öğrenci</th><th>Okul</th><th>Veli telefonu</th><th>Katıldı</th></tr></thead><tbody>${l.map((k, i) => `<tr><td>${i + 1}</td><td>${esc(k.no)}</td><td>${esc(k.ogrenci_adi)}</td><td>${esc(k.okul)}</td><td>${esc(k.telefon)}</td><td class="i"></td></tr>`).join('')}</tbody></table><script>print()<\/script>`);
+      w.document.close(); } catch (e) { bDurum('err', e.message); }
+  };
+  async function bursAc(no) {
+    dr.onclick = null; dr.classList.remove('genis'); dr.innerHTML = '<p class="muted">Yükleniyor…</p>'; dr.classList.add('open'); scrim.classList.add('on');
+    try { bursDetay(await api('/crm/burs/kayit?no=' + encodeURIComponent(no))); } catch (e) { dr.innerHTML = `<p class="status err">${esc(e.message)}</p>`; }
+  }
+  function bursDetay(j) {
+    const k = j.kayit, kay = o => Object.entries(o || {}).map(([a, b]) => `${esc(a)}: ${esc(b)}`).join(' · ') || '—';
+    const seansSec = B.ozet.seanslar.filter(s => s.sinif === k.sinif).map(s => `<option value="${esc(s.id)}" ${s.id === k.seans_id ? 'selected' : ''}>${esc(sTarih(s))} (${s.dolu}/${s.kontenjan})</option>`).join('');
+    const tutmuyor = k.bekleme || ['İptal', 'Olumsuz'].includes(k.durum);
+    dr.innerHTML = `<button class="btn ghost small close" id="dkapat" type="button">Kapat ✕</button>
+      <h2>${esc(k.ogrenci_adi)}</h2><div class="muted small">${esc(k.no)} · ${esc(tarihTR(k.olusturma))}</div>
+      <dl class="kv"><dt>Sınıf · okul</dt><dd>${esc(k.sinif)}. sınıf · ${esc(k.okul)}</dd><dt>Veli</dt><dd>${esc(k.veli_adi)}</dd><dt>Telefon</dt><dd><a href="tel:${esc(k.telefon)}">${esc(k.telefon)}</a> · <a href="https://wa.me/9${esc(k.telefon)}" target="_blank" rel="noopener">WhatsApp</a>${k.tel_dogrulandi ? ' · doğrulandı ✓' : ''}</dd><dt>Seans</dt><dd>${esc(seansAd(k.seans_id))}${k.bekleme ? ' · <b>bekleme listesi</b>' : ''}</dd><dt>Dönem tercihi</dt><dd>${esc(k.donem || '—')}</dd><dt>Ticari ileti izni</dt><dd>${k.ticari ? 'Evet · ' + esc(k.ticari_surum) + ' · ' + esc(tarihTR(k.ticari_at)) : 'Hayır'}</dd><dt>Aydınlatma</dt><dd class="small">${esc(k.kvkk_surum)} · ${esc(tarihTR(k.kvkk_at))}</dd><dt>İlk kaynak</dt><dd class="small">${kay(k.ilk_kaynak)}</dd><dt>Başvuru kaynağı</dt><dd class="small">${kay(k.son_kaynak)}</dd></dl>
+      <div class="sec"><h3>Durum</h3><div class="stbtns">${B.ozet.durumlar.filter(d => d !== 'Bekleme listesi' || k.bekleme).map(d => `<button class="chip ${k.durum === d ? 'on' : ''}" data-durum="${esc(d)}" type="button">${esc(d)}</button>`).join('')}</div>
+        <div class="grid2" style="margin-top:12px"><div class="field"><label>Seans</label><select id="b-seans">${seansSec}</select></div><div class="field"><label>Kayıt uzmanı</label><select id="b-atanan"><option value="">Atanmadı</option>${S.ekip.map(e => `<option value="${esc(e)}" ${k.atanan === e ? 'selected' : ''}>${esc(e)}</option>`).join('')}</select></div><div class="field"><label>Sonraki takip</label><input id="b-takip" type="date" value="${esc(k.sonraki_takip || '')}"></div></div>
+        <button class="btn small" id="b-kaydet" type="button">Kaydet</button> ${k.bekleme ? '<button class="btn ghost small" id="b-koltuk" type="button">Seansa al (koltuk varsa)</button>' : ''} <span class="status" id="b-durum"></span>
+        ${tutmuyor ? '<p class="muted small" style="margin:8px 0 0">Bu başvuru koltuk tutmuyor; seansa almak için boş koltuk gerekir.</p>' : ''}</div>
+      <div class="sec"><h3>Görüşme notları</h3>${(k.notlar || []).slice().reverse().map(n => `<div class="note"><div class="m">${esc(tarihTR(n.t))} · ${esc(n.kim)}</div>${esc(n.metin)}</div>`).join('') || '<p class="muted small">Henüz not yok.</p>'}
+        <div class="field"><textarea id="b-not" placeholder="Görüşme notu yazın…"></textarea></div><button class="btn ghost small" id="b-notekle" type="button">Not ekle</button></div>
+      <div class="sec"><h3>Aynı telefondan diğer başvurular</h3>${j.ayni_telefon.length ? j.ayni_telefon.map(d => `<div class="note"><div class="m">${esc(d.no)}</div>${esc(d.ogrenci_adi)} · ${esc(d.sinif)}. sınıf · <span class="${stCls(d.durum)}">${esc(d.durum)}</span></div>`).join('') : '<p class="muted small">Yok.</p>'}</div>
+      <div class="sec"><h3>Değişiklik geçmişi</h3><div class="hist">${(k.gecmis || []).slice().reverse().map(g => `<div>${esc(tarihTR(g.t))} · <b>${esc(g.kim)}</b> · ${esc(g.alan)}: ${esc(g.eski || '—')} → ${esc(g.yeni || '—')}</div>`).join('') || '<span class="muted small">Değişiklik yok.</span>'}</div></div>`;
+    $('#dkapat').onclick = kapat;
+    let secilen = k.durum;
+    dr.querySelector('.stbtns').addEventListener('click', e => { const c = e.target.closest('.chip'); if (!c) return; secilen = c.dataset.durum; dr.querySelectorAll('.stbtns .chip').forEach(x => x.classList.toggle('on', x.dataset.durum === secilen)); });
+    const kaydet = async (ek = {}) => { const s = $('#b-durum'); s.className = 'status'; s.textContent = 'Kaydediliyor…';
+      try { const r = await api('/crm/burs/guncelle', { method: 'POST', body: JSON.stringify({ no: k.no, durum: secilen, seans_id: $('#b-seans').value, atanan: $('#b-atanan').value, sonraki_takip: $('#b-takip').value, ...ek }) }); B.ozet = await api('/crm/burs/ozet'); bursDetay(r); bursYukle(); }
+      catch (e) { s.className = 'status err'; s.textContent = e.message; } };
+    $('#b-kaydet').onclick = () => kaydet();
+    const kb = $('#b-koltuk'); if (kb) kb.onclick = async () => { secilen = 'Yeni'; await kaydet({ koltuk: true }); secilen = k.durum; };
+    $('#b-notekle').onclick = () => { const t = $('#b-not').value.trim(); if (t) kaydet({ not: t }); };
+  }
+  $('#bseansDuzen').onclick = () => {
+    dr.classList.add('open', 'genis'); scrim.classList.add('on');
+    const satir = s => `<tr><td><input data-k="id" value="${esc(s.id || '')}" ${s.id ? 'readonly' : ''} placeholder="s12"></td><td><input data-k="tarih" type="date" value="${esc(s.tarih || '')}"></td><td><input data-k="saat" type="time" value="${esc(s.saat || '')}"></td><td><select data-k="sinif">${['5', '6', '7', '8', '9', '10', '11'].map(x => `<option ${s.sinif === x ? 'selected' : ''}>${x}</option>`).join('')}</select></td><td><input data-k="kontenjan" type="number" min="0" value="${esc(s.kontenjan ?? '')}" style="width:80px"></td><td><input data-k="aktif" type="checkbox" ${s.aktif === 0 ? '' : 'checked'} style="width:auto"></td><td class="small muted">${s.id ? s.dolu + ' dolu' : ''}</td><td><button class="btn small" type="button" data-kaydet>Kaydet</button></td></tr>`;
+    const ciz = () => { dr.innerHTML = `<button class="btn ghost small close" id="dkapat" type="button">Kapat ✕</button><h2>Seanslar</h2><p class="muted small">Tarih, saat ve kontenjan değişiklikleri formda hemen görünür. Kapalı seanslar formda gösterilmez.</p>
+      <div style="overflow-x:auto"><table class="seans-tab" style="min-width:0"><thead><tr><th>Kod</th><th>Tarih</th><th>Saat</th><th>Sınıf</th><th>Kontenjan</th><th>Açık</th><th></th><th></th></tr></thead><tbody>${B.ozet.seanslar.map(satir).join('')}${satir({})}</tbody></table></div><div class="status" id="sdurum"></div>`;
+      $('#dkapat').onclick = kapat; };
+    ciz();
+    dr.onclick = async e => { const b = e.target.closest('[data-kaydet]'); if (!b) return; const tr = b.closest('tr'); const v = {}; tr.querySelectorAll('[data-k]').forEach(x => v[x.dataset.k] = x.type === 'checkbox' ? x.checked : x.value);
+      const st = $('#sdurum'); st.className = 'status'; st.textContent = 'Kaydediliyor…';
+      try { const r = await api('/crm/burs/seans', { method: 'POST', body: JSON.stringify({ ...v, sira: B.ozet.seanslar.findIndex(s => s.id === v.id) + 1 || B.ozet.seanslar.length + 1 }) }); B.ozet.seanslar = r.seanslar; ciz(); $('#sdurum').className = 'status ok'; $('#sdurum').textContent = 'Kaydedildi.'; bursYukle(); }
+      catch (err) { st.className = 'status err'; st.textContent = err.message; } };
+  };
 
   if (S.token) basla();
 })();

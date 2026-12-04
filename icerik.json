@@ -1,6 +1,13 @@
 {
   "duyurular": [
     {
+      "etiket": "Bursluluk",
+      "metin": "Bursluluk ve Akademik Keşif Günleri 2–3 Ocak’ta! 5–11. sınıflar için başvuru ücretsiz.",
+      "link": "bursluluk.html",
+      "link_metni": "Ücretsiz başvur",
+      "aktif": true
+    },
+    {
       "etiket": "Duyuru",
       "metin": "Ekim LGS deneme sonuçları açıklandı; Hata Karneleri hazır.",
       "link": "deneme-kulubu.html",
