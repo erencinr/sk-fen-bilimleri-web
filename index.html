@@ -907,8 +907,8 @@
   <div class="kutu">
     <div class="ust">
       <button class="x" type="button" aria-label="Kapat"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
-      <span class="etk">Ücretsiz · 5–11. sınıf</span>
-      <h2 id="bursPopBaslik">Bursluluk Sınavı<br>2–3 Ocak 2027</h2>
+      <span class="etk">Ücretsiz · 4–11. sınıf</span>
+      <h2 id="bursPopBaslik">Bursluluk Sınavı<br>26–27 Aralık 2026</h2>
       <p>Bursluluk ve Akademik Keşif Günleri başvuruları açık.</p>
     </div>
     <div class="alt">
@@ -917,7 +917,7 @@
         <li><i>✓</i><span>Her öğrenciye <b>kişiye özel akademik geri bildirim</b></span></li>
         <li><i>✓</i><span>Kontenjan sınırlı, başvuru <b>2 dakika</b> sürer</span></li>
       </ul>
-      <a class="git" href="bursluluk.html?utm_source=site&amp;utm_medium=popup&amp;utm_campaign=bursluluk2027">Hemen başvur</a>
+      <a class="git" href="bursluluk.html?utm_source=site&amp;utm_medium=popup&amp;utm_campaign=bursluluk2026">Hemen başvur</a>
       <button class="sonra" type="button">Daha sonra</button>
     </div>
   </div>
@@ -925,7 +925,7 @@
 <script>
 (() => {
   const pop = document.getElementById('bursPop'); if (!pop) return;
-  const ANAHTAR = 'sk_burs_pop', BITIS = new Date('2027-01-03T16:00:00+03:00');
+  const ANAHTAR = 'sk_burs_pop', BITIS = new Date('2026-12-27T18:00:00+03:00');
   if (new Date() > BITIS) return;
   try { if (sessionStorage.getItem(ANAHTAR)) return; } catch (e) {}
   let onceki;
