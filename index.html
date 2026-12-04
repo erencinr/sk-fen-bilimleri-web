@@ -29,7 +29,7 @@
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-HCCFZBCJ3K');</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
 <style>
   :root {
     --bg: #F6F6F4;
@@ -100,8 +100,8 @@
   .chip-f.f1 { left: 2%; top: 30%; color: var(--c-blue-ink); --r: -5deg; }
   .chip-f.f2 { right: 1%; top: 18%; color: var(--c-coral-ink); --r: 4deg; animation-delay: -2s; }
   .chip-f.f3 { right: 4%; top: 66%; color: var(--c-green-ink); --r: -3deg; animation-delay: -4s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(14px); } }
-  @keyframes up { from { opacity: 0; transform: translate(-47%, 40px); } }
+  @keyframes rise { from { transform: translateY(14px); } }
+  @keyframes up { from { transform: translate(-47%, 40px); } }
   @keyframes grow { from { opacity: 0; transform: translateX(-50%) scaleY(.85); } }
   @keyframes bob { 0%, 100% { transform: translateY(0) rotate(var(--r)); } 50% { transform: translateY(-10px) rotate(var(--r)); } }
   .system { padding: 140px 20px 0; text-align: center; }
@@ -365,7 +365,7 @@
   .rev.bg-yellow { background: var(--c-yellow); border-color: transparent; }
   .rev.bg-green { background: var(--c-green); border-color: transparent; }
   .rev .rw { display: flex; gap: 12px; align-items: center; }
-  .rev .rw i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff url("assets/brand/sk-logo.svg") center / 22px no-repeat; border: 1px solid var(--line); }
+  .rev .rw i { flex: none; width: 44px; height: 44px; border-radius: 50%; background: #fff url("assets/brand/sk-logo-120.png") center / 22px no-repeat; border: 1px solid var(--line); }
   .rev .rw b { display: block; font-weight: 500; font-size: 15px; }
   .rev .rw small { color: var(--muted); font-size: 13px; }
   .rev q { quotes: none; display: block; margin-top: 20px; font-family: var(--serif); font-size: 19.5px; line-height: 1.42; color: var(--ink-2); }
@@ -569,9 +569,9 @@
 </head>
 <body>
 
-<div class="duyuru" id="duyuru" hidden role="region" aria-label="Duyurular"><div class="in"><div class="mid"><span class="tag">Duyuru</span><div class="txt"></div></div><div class="ctl"><span class="ddots"></span><button class="prev" type="button" aria-label="Önceki duyuru"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="next" type="button" aria-label="Sonraki duyuru"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button><button class="close" type="button" aria-label="Duyuruyu kapat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></div>
+<div class="duyuru" id="duyuru" role="region" aria-label="Duyurular"><div class="in"><div class="mid"><span class="tag">Bursluluk</span><div class="txt"><span class="slide">Bursluluk ve Akademik Keşif Günleri 26–27 Aralık’ta! 4–11. sınıflar için başvuru ücretsiz. <a href="bursluluk.html">Ücretsiz başvur →</a></span></div></div><div class="ctl"><span class="ddots"><i class="on"></i><i></i><i></i><i></i></span><button class="prev" type="button" aria-label="Önceki duyuru"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M15 6l-6 6 6 6"/></svg></button><button class="next" type="button" aria-label="Sonraki duyuru"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg></button><button class="close" type="button" aria-label="Duyuruyu kapat"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div></div></div>
 <header class="hdr">
-  <a class="brand" href="./"><img src="assets/brand/sk-logo.svg" alt="">SK Fen Bilimleri</a>
+  <a class="brand" href="./"><img src="assets/brand/sk-logo-120.png" alt="">SK Fen Bilimleri</a>
   <nav class="nav" aria-label="Ana menü"><a href="egitim-programlari.html">Programlar</a><a href="#fark">Farkımız ne?</a><a href="deneme-kulubu.html">Deneme Kulübü</a><a href="vip-kutuphane.html">VIP Kütüphane</a><a href="atomica.html">Atomica Matematik Atölyesi</a><a href="#iletisim">İletişim</a></nav>
   <div class="right"><a class="pill-btn" href="basvuru.html">Ön Görüşme Talep Et</a><button class="menu-btn" type="button">Menü</button></div>
 </header>
@@ -585,8 +585,8 @@
     <div class="actions"><a class="cta" href="basvuru.html">Ön Görüşme Talep Et</a><a class="text-link" href="egitim-programlari.html">Programları Keşfet →</a></div>
     <div class="scene" aria-hidden="true">
       <div class="arch"></div>
-      <img class="crest" src="assets/brand/sk-logo.svg" alt="">
-      <img class="girl" src="gorseller/hero-ogrenci.webp" alt="">
+      <img class="crest" src="assets/brand/sk-logo-120.png" alt="">
+      <img class="girl" src="gorseller/hero-ogrenci.webp" srcset="gorseller/hero-ogrenci-520.webp 520w, gorseller/hero-ogrenci-760.webp 760w, gorseller/hero-ogrenci.webp 1024w" sizes="430px" fetchpriority="high" width="1024" height="1000" alt="Elinde “Daha iyi bir kendim mümkün” yazan defter tutan öğrenci">
       <span class="chip-f f1">Her adımda yanındayız</span>
       <span class="chip-f f2">Hedefine birlikte</span>
       <span class="chip-f f3">Sen de yapabilirsin</span>
@@ -616,7 +616,7 @@
     <div class="center rv"><div class="eyebrow">Örnek görünüm</div><h2 class="h2" id="sys-h">Deneme sonucundan haftalık plana</h2><p class="lead">Kimlik bilgisi içermeyen örnek bir deneme sonucu, Hata Karnesi ve ondan çıkan haftalık çalışma planı.</p></div>
     <div class="stage" id="sistem" aria-label="SK akademik sistemden örnek görünümler">
       <button class="arrow l" type="button" id="prev" aria-label="Önceki"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 6l-6 6 6 6"/></svg></button>
-      <figure class="polaroid" id="pol"><img id="polImg" src="gorseller/kampus-deneme.webp" alt=""><span id="polCap">Deneme Kulübü</span></figure>
+      <figure class="polaroid" id="pol"><img id="polImg" src="gorseller/kampus-deneme.webp" alt="SK Fen Bilimleri Maltepe kampüsünde deneme sınavı sınıfı"><span id="polCap">Deneme Kulübü</span></figure>
       <article class="paper" id="paper"></article>
       <div class="phone" aria-hidden="true">
         <div class="screen">
@@ -819,7 +819,7 @@
 <footer class="footer">
   <div class="container">
     <div class="foot-grid">
-      <div><a class="brand" href="./"><img src="assets/brand/sk-logo.svg" alt="">SK Fen Bilimleri</a><p>Maltepe Küçükyalı’da öğrencinin seviyesini, hedefini ve öğrenme sürecini merkeze alan eğitim kurumu.</p></div>
+      <div><a class="brand" href="./"><img src="assets/brand/sk-logo-120.png" alt="">SK Fen Bilimleri</a><p>Maltepe Küçükyalı’da öğrencinin seviyesini, hedefini ve öğrenme sürecini merkeze alan eğitim kurumu.</p></div>
       <div><h4>Programlar</h4><a href="atolye-kati.html">Atölye Katı</a><a href="ortaokul.html">Ortaokul · 5–7. sınıf</a><a href="lgs.html">LGS · 8. sınıf</a><a href="lise.html">Lise · 9–11. sınıf</a><a href="yks.html">YKS · 12. sınıf ve mezun</a><a href="ozel-ders.html">Birebir Özel Ders</a></div>
       <div><h4>SK’de</h4><a href="#fark">Farkımız ne?</a><a href="deneme-kulubu.html">Deneme Kulübü</a><a href="vip-kutuphane.html">VIP Kütüphane</a><a href="atomica.html">Atomica Matematik Atölyesi</a><a href="#basari">Başarı Hikayeleri</a><a href="#kampus">Kampüs</a><a href="basvuru.html">Ön görüşme talebi</a></div>
       <div><h4>İletişim</h4><a href="#iletisim">Bilgi Al</a><a href="#iletisim" data-wa>WhatsApp</a><a href="mailto:bilgi@skfenmaltepe.com">bilgi@skfenmaltepe.com</a><a href="https://share.google/GG1858TpRNTLzTRQy" target="_blank" rel="noopener" data-i-href="iletisim.harita_link">Yol Tarifi</a><a href="kvkk.html">KVKK Aydınlatma Metni</a></div>
@@ -837,7 +837,7 @@
   const fab = document.querySelector('.wa-fab');
   setTimeout(() => { fab.classList.add('hint'); setTimeout(() => fab.classList.remove('hint'), 4000); }, 2500);
 
-  const logo = '<img src="assets/brand/sk-logo.svg" alt="">';
+  const logo = '<img src="assets/brand/sk-logo-120.png" alt="">';
   const slides = [
     { photo: 'gorseller/kampus-deneme.webp', cap: 'Deneme Kulübü', title: 'Denemeye gir', text: 'Deneme yalnızca puan üretmez; ders ve kazanım bazında sonraki plana veri sağlar.',
       html: `<div class="tag"><span>ÖRNEK GÖRÜNÜM</span>${logo}</div><h3>Deneme Sonucu</h3><p class="lede">Deneme 4 · Ders bazında doğru, yanlış ve boşlar.</p>
