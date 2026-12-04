@@ -1,0 +1,232 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F6F6F4">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://skfenmaltepe.com/bursluluk.html">
+<title>Bursluluk ve Akademik Keşif Günleri | SK Fen Bilimleri</title>
+<meta name="description" content="SK Fen Bilimleri Bursluluk ve Akademik Keşif Günleri: 5–11. sınıflar için ücretsiz başvuru, sınav sonucuna göre burs değerlendirmesi ve kişiye özel akademik geri bildirim.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SK Fen Bilimleri">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:title" content="Bursluluk ve Akademik Keşif Günleri | SK Fen Bilimleri">
+<meta property="og:description" content="5–11. sınıflar için ücretsiz başvuru. Sınav sonucuna göre burs değerlendirmesi ve kişiye özel akademik geri bildirim.">
+<meta property="og:url" content="https://skfenmaltepe.com/bursluluk.html">
+<meta property="og:image" content="https://skfenmaltepe.com/assets/brand/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/brand/sk-logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="site.css">
+<!-- Google Analytics 4: sayfa adresi #b=… bağlantısı olmadan gönderilir -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-HCCFZBCJ3K"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-HCCFZBCJ3K',{page_location:location.origin+location.pathname+location.search});</script>
+<style>
+  .hdr { grid-template-columns: 1fr auto; }
+  .hdr .right .pill-btn { display: inline-flex; }
+  .b-hero { text-align: center; padding: 40px 20px 0; }
+  .b-hero .eyebrow { display: inline-flex; height: 32px; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--c-blue); color: var(--c-blue-ink); font-size: 13.5px; font-weight: 500; letter-spacing: .01em; text-transform: none; }
+  .b-hero h1 { margin: 18px auto 0; max-width: 780px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.06; letter-spacing: -.035em; font-weight: 500; }
+  .b-hero h1 span { color: var(--muted); }
+  .b-hero .lead { margin: 18px auto 0; max-width: 620px; font-size: 18px; line-height: 1.55; color: var(--ink-2); }
+  .b-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px auto 0; max-width: 680px; }
+  .b-facts span { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
+  .b-facts span b { font-weight: 500; color: var(--ink); margin-right: 5px; }
+  .b-hero .actions { margin-top: 26px; }
+  .b-hero .alt { margin: 12px auto 0; max-width: 460px; font-size: 14px; color: var(--muted); }
+
+  #basvur { scroll-margin-top: 84px; }
+  .steps-ind { display: flex; gap: 8px; margin: 0 0 22px; }
+  .steps-ind span { flex: 1; display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 14px; background: var(--bg); color: var(--muted); font-size: 14px; font-weight: 500; }
+  .steps-ind span i { display: grid; place-items: center; width: 24px; height: 24px; border-radius: 50%; background: #fff; border: 1px solid var(--line); font-style: normal; font-size: 12.5px; }
+  .steps-ind span.on { background: var(--c-blue); color: var(--c-blue-ink); }
+  .steps-ind span.on i { background: var(--navy); border-color: var(--navy); color: #fff; }
+  .steps-ind span.ok i { background: var(--green); border-color: var(--green); color: #fff; }
+  .form h2 { margin: 0 0 4px; font-size: 22px; font-weight: 500; letter-spacing: -.02em; }
+  .form .sub { margin: 0 0 18px; color: var(--muted); font-size: 14.5px; }
+  .field .hint { margin-top: 6px; font-size: 12.5px; color: var(--muted); }
+  .field .err-msg { display: none; margin-top: 6px; font-size: 13px; color: var(--c-coral-ink); }
+  .field.bad .err-msg { display: block; }
+  .field.bad input, .field.bad .seans-list, .field.bad .seg { border-color: var(--c-coral-ink); }
+  .field.bad .seg span { border-color: #E9B8B4; }
+  .seans-list { display: grid; gap: 8px; border-radius: 16px; }
+  .seans { position: relative; display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg); cursor: pointer; transition: border-color .2s, background .2s; }
+  .seans input { position: absolute; opacity: 0; }
+  .seans .rd { flex: none; width: 20px; height: 20px; border-radius: 50%; border: 1.5px solid #B9BCC5; background: #fff; }
+  .seans b { display: block; font-weight: 500; font-size: 15.5px; }
+  .seans small { color: var(--muted); font-size: 13px; }
+  .seans .tag { margin-left: auto; flex: none; height: 26px; display: inline-flex; align-items: center; padding: 0 10px; border-radius: 999px; font-size: 12.5px; font-weight: 500; background: var(--c-green); color: var(--c-green-ink); }
+  .seans .tag.az { background: var(--c-yellow); color: var(--c-yellow-ink); }
+  .seans.dolu .tag { background: var(--c-coral); color: var(--c-coral-ink); }
+  .seans:has(input:checked) { border-color: var(--navy); background: #fff; }
+  .seans:has(input:checked) .rd { border: 6px solid var(--navy); }
+  .seans:has(input:focus-visible) { outline: 2px solid var(--navy); outline-offset: 2px; }
+  #kvkkAlan > label.kvkk { display: flex; font-size: 13px; font-weight: 400; color: var(--muted); margin: 6px 0 14px; }
+  #kvkkAlan .kvkk input { width: auto; height: auto; padding: 0; flex: none; }
+  .field.bad .kvkk span { color: var(--c-coral-ink); }
+  .bekleme-not { display: none; margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: var(--c-yellow); color: #4D3300; font-size: 14px; }
+  .bekleme-not.on { display: block; }
+  .btn-row { display: flex; gap: 10px; align-items: center; margin-top: 6px; }
+  .btn-row .cta { flex: 1; }
+  .back { height: 54px; padding: 0 20px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 500; }
+  .cta[disabled] { opacity: .6; cursor: default; transform: none; }
+  .ozet-ogr { margin: 0 0 16px; padding: 12px 14px; border-radius: 14px; background: var(--bg); font-size: 14px; color: var(--ink-2); display: flex; justify-content: space-between; gap: 10px; }
+  .ozet-ogr button { border: 0; background: none; color: var(--c-blue-ink); font-weight: 500; padding: 0; }
+
+  .sonuc { text-align: center; }
+  .sonuc .ic { width: 64px; height: 64px; margin: 0 auto 14px; border-radius: 50%; display: grid; place-items: center; background: var(--c-green); }
+  .sonuc.bekle .ic { background: var(--c-yellow); }
+  .sonuc h2 { font-size: 26px; }
+  .sonuc .no { display: inline-flex; margin: 10px 0 4px; padding: 8px 16px; border-radius: 999px; background: var(--c-blue); color: var(--c-blue-ink); font-weight: 600; font-size: 18px; letter-spacing: .02em; }
+  .sonuc dl { display: grid; grid-template-columns: auto 1fr; gap: 8px 16px; max-width: 380px; margin: 18px auto; text-align: left; font-size: 15px; }
+  .sonuc dt { color: var(--muted); } .sonuc dd { margin: 0; font-weight: 500; }
+  .sonuc p { color: var(--ink-2); margin: 10px auto 0; max-width: 460px; }
+  .sonuc .acts { display: grid; gap: 10px; margin-top: 22px; }
+  .sonuc .ghost-btn { display: inline-flex; align-items: center; justify-content: center; height: 50px; border-radius: 999px; border: 1px solid var(--line); background: #fff; font-weight: 500; }
+  .sonuc .iptal { margin-top: 14px; border: 0; background: none; color: var(--c-coral-ink); font-size: 14px; text-decoration: underline; }
+
+  .b-sec { padding: 110px 0 0; }
+  .b-sec .center { text-align: center; }
+  .b-sec h2 { margin: 8px auto 0; max-width: 680px; font-size: clamp(28px, 2.8vw, 40px); letter-spacing: -.03em; font-weight: 500; line-height: 1.12; }
+  .b-sec .lead { margin: 14px auto 0; max-width: 600px; font-size: 17px; color: var(--ink-2); }
+  .pas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 40px; }
+  .pas div { border-radius: 24px; padding: 26px; min-height: 200px; }
+  .pas b { display: block; font-size: 20px; font-weight: 500; letter-spacing: -.02em; margin-bottom: 8px; }
+  .pas p { margin: 0; font-size: 15.5px; opacity: .85; }
+  .gun { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 40px; counter-reset: g; }
+  .gun div { background: #fff; border: 1px solid var(--line); border-radius: 22px; padding: 22px; }
+  .gun div::before { counter-increment: g; content: counter(g); display: grid; place-items: center; width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line); font-size: 14px; font-weight: 500; margin-bottom: 16px; }
+  .gun b { display: block; font-weight: 500; font-size: 17px; margin-bottom: 6px; }
+  .gun p { margin: 0; font-size: 14.5px; color: var(--ink-2); }
+  .adres { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; margin-top: 40px; }
+  .adres > div { background: #fff; border: 1px solid var(--line); border-radius: 24px; padding: 28px; }
+  .adres h3 { margin: 0 0 10px; font-size: 20px; font-weight: 500; }
+  .adres p { margin: 0 0 6px; color: var(--ink-2); }
+  .adres .links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+
+  .ghost { display: inline-flex; align-items: center; height: 44px; padding: 0 18px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); font-weight: 500; font-size: 15px; }
+  .ghost:hover { background: #fff; }
+  .sticky-cta { display: none; }
+  @media (max-width: 760px) {
+    .hdr .right .pill-btn { display: none; }
+    .form { padding: 22px 18px; border-radius: 22px; }
+    .steps-ind span { padding: 8px 10px; font-size: 13px; }
+    .pas, .gun, .adres { grid-template-columns: 1fr; }
+    .pas div { min-height: 0; }
+    .b-sec { padding-top: 80px; }
+    .sticky-cta { position: fixed; left: 12px; right: 84px; bottom: 14px; z-index: 39; display: flex; transition: transform .3s var(--ease), opacity .3s; }
+    .sticky-cta .cta { width: 100%; height: 54px; }
+    .sticky-cta.gizli { transform: translateY(120%); opacity: 0; pointer-events: none; }
+    .footer { padding-bottom: 100px; }
+  }
+</style>
+</head>
+<body>
+<header class="hdr">
+  <a class="brand" href="index.html"><img src="assets/brand/sk-logo.svg" alt="">SK Fen Bilimleri</a>
+  <div class="right"><a class="pill-btn" href="#basvur">Ücretsiz Başvuru Yap</a></div>
+</header>
+<main>
+<section class="b-hero">
+  <span class="eyebrow">Bursluluk ve Akademik Keşif Günleri</span>
+  <h1>Bir sınavdan <span>çok daha fazlası.</span></h1>
+  <p class="lead">Çocuğunuzun akademik güçlü yönlerini ve gelişim alanlarını keşfedin. Sınav sonucuna göre burs değerlendirmesi ve kişiye özel akademik geri bildirim fırsatı.</p>
+  <div class="b-facts"><span><b>5–11.</b> sınıflar</span><span><b>Ücretsiz</b> başvuru</span><span id="tarihOzet"><b>Sınırlı</b> seans kapasitesi</span></div>
+  <div class="actions"><a class="cta" href="#basvur">Ücretsiz Başvuru Yap</a></div>
+  <p class="alt">Başvurunuzu tamamlayın, sınıfınıza uygun seansı seçin. Sınav ve sonuç görüşmesi bilgileri velinize iletilecektir.</p>
+</section>
+
+<section class="b-sec" id="basvur" style="padding-top:56px"><div class="narrow">
+  <!-- Başvuru formu -->
+  <form class="form" id="bform" novalidate>
+    <div class="steps-ind" aria-hidden="true"><span class="on" id="ind1"><i>1</i>Öğrenci</span><span id="ind2"><i>2</i>Veli ve seans</span></div>
+
+    <fieldset id="adim1" style="border:0;margin:0;padding:0">
+      <legend class="sr" style="position:absolute;left:-9999px">Adım 1: Öğrenci bilgileri</legend>
+      <h2>Öğrenci bilgileri</h2><p class="sub">Başvuruyu veli ya da yasal temsilci yapmalıdır.</p>
+      <div class="field"><label for="f-ogr">Öğrencinin adı soyadı</label><input id="f-ogr" name="ogrenci_adi" autocomplete="off" maxlength="80" required><div class="err-msg">Lütfen öğrencinin adını ve soyadını yazın.</div></div>
+      <div class="field" id="sinifAlan"><label id="sinifEt">Mevcut sınıfı</label><div class="seg" role="radiogroup" aria-labelledby="sinifEt">
+        <label><input type="radio" name="sinif" value="5"><span>5. sınıf</span></label><label><input type="radio" name="sinif" value="6"><span>6</span></label><label><input type="radio" name="sinif" value="7"><span>7</span></label><label><input type="radio" name="sinif" value="8"><span>8</span></label><label><input type="radio" name="sinif" value="9"><span>9</span></label><label><input type="radio" name="sinif" value="10"><span>10</span></label><label><input type="radio" name="sinif" value="11"><span>11</span></label>
+      </div><div class="err-msg">Lütfen sınıfı seçin.</div></div>
+      <div class="field"><label for="f-okul">Okulu</label><input id="f-okul" name="okul" autocomplete="off" maxlength="120" list="okullar" placeholder="Okulun adını yazın" required><datalist id="okullar"></datalist><div class="err-msg">Lütfen okulun adını yazın.</div></div>
+      <div class="btn-row"><button class="cta" type="button" id="devam">Devam et</button></div>
+    </fieldset>
+
+    <fieldset id="adim2" hidden style="border:0;margin:0;padding:0">
+      <legend class="sr" style="position:absolute;left:-9999px">Adım 2: Veli ve seans bilgileri</legend>
+      <h2>Veli ve seans bilgileri</h2>
+      <div class="ozet-ogr"><span id="ogrOzet"></span><button type="button" id="duzenle">Düzenle</button></div>
+      <div class="two">
+        <div class="field"><label for="f-veli">Veli adı soyadı</label><input id="f-veli" name="veli_adi" autocomplete="name" maxlength="80" required><div class="err-msg">Lütfen adınızı ve soyadınızı yazın.</div></div>
+        <div class="field"><label for="f-tel">Veli cep telefonu</label><input id="f-tel" name="telefon" type="tel" inputmode="tel" autocomplete="tel" placeholder="05xx xxx xx xx" required><div class="err-msg">Geçerli bir cep telefonu girin (05xx xxx xx xx).</div></div>
+      </div>
+      <div class="field" id="seansAlan"><label id="seansEt">Sınav seansı</label><div class="seans-list" id="seansList" role="radiogroup" aria-labelledby="seansEt"><p class="hint">Seanslar yükleniyor…</p></div><div class="err-msg">Lütfen bir seans seçin.</div>
+        <div class="bekleme-not" id="beklemeNot">Bu seansın kontenjanı dolu. Başvurunuzu <b>bekleme listesine</b> alabiliriz; yer açılırsa sizi arayacağız. Bu, kesin seans onayı değildir.</div></div>
+      <div class="field"><label id="donemEt">İlgilendiğiniz dönem (isteğe bağlı)</label><div class="seg" role="radiogroup" aria-labelledby="donemEt"><label><input type="radio" name="donem" value="İkinci dönem"><span>İkinci dönem</span></label><label><input type="radio" name="donem" value="Yeni eğitim yılı"><span>Yeni eğitim yılı</span></label><label><input type="radio" name="donem" value="Her ikisi"><span>Her ikisi</span></label><label><input type="radio" name="donem" value="Kararsızım"><span>Kararsızım</span></label></div></div>
+      <input type="text" name="web" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="field" id="kvkkAlan" style="margin:0"><label class="kvkk"><input type="checkbox" name="kvkk" id="f-kvkk"> <span><a class="text-link" href="kvkk.html" target="_blank" rel="noopener" style="text-decoration:underline">Aydınlatma metnini</a> okudum; başvuru ve sınav süreci için bilgilerimin işlenmesini onaylıyorum.</span></label><div class="err-msg" style="margin:-8px 0 12px">Devam etmek için aydınlatma metnini okuduğunuzu onaylayın.</div></div>
+      <label class="kvkk"><input type="checkbox" name="ticari"> <span>SK Fen Bilimleri’nin program ve duyurularını SMS, telefon, WhatsApp ve e-posta ile almak istiyorum (isteğe bağlı; başvuru için gerekli değildir).</span></label>
+      <div class="btn-row"><button class="back" type="button" id="geri">Geri</button><button class="cta" type="submit" id="gonder">Başvuruyu tamamla</button></div>
+      <div class="form-note" id="not" role="status"></div>
+    </fieldset>
+  </form>
+
+  <!-- Başarı / sınav bilgilerim -->
+  <div class="form sonuc" id="sonuc" hidden tabindex="-1"></div>
+  <p class="g-note">Sorunuz mu var? <a class="text-link" href="#" data-wa data-wa-tel="905398569980" data-wa-msg="Merhaba, Bursluluk ve Akademik Keşif Günleri başvurusu hakkında bilgi almak istiyorum.">WhatsApp destek hattına yazın →</a></p>
+</div></section>
+
+<section class="b-sec"><div class="container">
+  <div class="center"><div class="eyebrow">Akademik geri bildirim</div><h2>Sonuç yalnızca bir puan değil.</h2><p class="lead">Sınavdan sonra her öğrenci için kişiye özel bir akademik geri bildirim hazırlanır ve sonuç görüşmesinde veliyle paylaşılır.</p></div>
+  <div class="pas">
+    <div class="bg-blue"><b>Güçlü yönler</b><p>Öğrencinin hangi derslerde ve konu alanlarında öne çıktığı.</p></div>
+    <div class="bg-coral"><b>Gelişim alanları</b><p>Desteğe ihtiyaç duyulan konular ve nereden başlanabileceği.</p></div>
+    <div class="bg-green"><b>Burs değerlendirmesi</b><p>Sınav sonucuna göre yapılan burs değerlendirmesi, sonuç görüşmesinde veliye iletilir.</p></div>
+  </div>
+</div></section>
+
+<section class="b-sec"><div class="container">
+  <div class="center"><div class="eyebrow">Sınav günü</div><h2>Sınav günü nasıl geçecek?</h2></div>
+  <div class="gun">
+    <div><b>Seansınızı seçin</b><p>Sınıfınıza uygun seansı başvuru formunda seçin; seans bilgileriniz velinize iletilir.</p></div>
+    <div><b>20 dakika önce gelin</b><p>Sınav günü seans saatinden 20 dakika önce kampüsümüzde olmanızı rica ederiz.</p></div>
+    <div><b>Sınava girin</b><p>Öğrenci sınıf düzeyine uygun sınava girer.</p></div>
+    <div><b>Sonuç görüşmesi</b><p>Akademik geri bildirim ve burs değerlendirmesi veliyle yapılan görüşmede paylaşılır.</p></div>
+  </div>
+</div></section>
+
+<section class="b-sec"><div class="container">
+  <div class="center"><div class="eyebrow">Sık sorulanlar</div><h2>Aklınızdaki sorular</h2></div>
+  <div class="faq-list">
+    <details open><summary>Başvuru ücretli mi?<i></i></summary><p>Hayır, başvuru ücretsizdir.</p></details>
+    <details><summary>Hangi sınıflar katılabilir?<i></i></summary><p>5, 6, 7, 8, 9, 10 ve 11. sınıf öğrencileri katılabilir. Her sınıfın kendi seansı vardır; formda yalnızca sınıfınıza uygun seanslar görünür.</p></details>
+    <details><summary>Seans doluysa ne olur?<i></i></summary><p>Bekleme listesine katılabilirsiniz. Kontenjan açıldığında sizinle iletişime geçeriz. Bekleme listesi kesin seans onayı değildir.</p></details>
+    <details><summary>Başvurumu nasıl görüntülerim ya da iptal ederim?<i></i></summary><p>Başvurunuz tamamlandığında ekrandaki “Sınav bilgilerimi görüntüle” bağlantısını saklayın. Bu bağlantıdan seans bilgilerinizi görebilir, gerekirse başvurunuzu iptal edebilirsiniz. Seans değişikliği için WhatsApp destek hattımıza yazabilirsiniz.</p></details>
+    <details><summary>Hangi bilgileri istiyorsunuz?<i></i></summary><p>Yalnızca öğrencinin adı, sınıfı ve okulu ile velinin adı ve telefonu. T.C. kimlik numarası, doğum tarihi, adres ya da belge istemiyoruz.</p></details>
+  </div>
+</div></section>
+
+<section class="b-sec"><div class="container">
+  <div class="center"><div class="eyebrow">Adres ve iletişim</div><h2>Kampüsümüz</h2></div>
+  <div class="adres">
+    <div><h3>SK Fen Bilimleri</h3><p>Altıntepe Mah. Bağdat Cad. No: 101</p><p>Küçükyalı, Maltepe / İstanbul</p><div class="links"><a class="ghost" href="https://share.google/GG1858TpRNTLzTRQy" target="_blank" rel="noopener">Yol tarifi al</a><a class="ghost" href="tel:+902165050222">0216 505 0 222</a></div></div>
+    <div><h3>WhatsApp destek</h3><p>Başvuru ve seanslarla ilgili sorularınız için yazın.</p><div class="links"><a class="ghost" href="#" data-wa data-wa-tel="905398569980" data-wa-msg="Merhaba, Bursluluk ve Akademik Keşif Günleri başvurusu hakkında bilgi almak istiyorum.">WhatsApp’tan yaz</a></div></div>
+  </div>
+</div></section>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <div class="copy"><span>© 2026 SK Fen Bilimleri · Altıntepe Mah. Bağdat Cad. No: 101, Küçükyalı / Maltepe</span><span><a href="kvkk.html">KVKK Aydınlatma Metni</a></span></div>
+  </div>
+</footer>
+
+<div class="sticky-cta" id="sticky"><a class="cta" href="#basvur">Ücretsiz Başvuru Yap</a></div>
+<a class="wa-fab" href="#" data-wa data-wa-tel="905398569980" data-wa-msg="Merhaba, Bursluluk ve Akademik Keşif Günleri başvurusu hakkında bilgi almak istiyorum." aria-label="WhatsApp’tan yazın"><span class="wa-ic"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3C8.8 3 3 8.7 3 15.8c0 2.5.7 4.9 2.1 7L3.7 28.6l6-1.6c2 1.1 4.1 1.6 6.3 1.6 7.2 0 13-5.7 13-12.8S23.2 3 16 3zm0 23.4c-2 0-3.9-.5-5.6-1.5l-.4-.2-3.6.9 1-3.4-.3-.4a10.3 10.3 0 0 1-1.6-5.5C5.5 10.1 10.2 5.5 16 5.5S26.5 10.1 26.5 15.8 21.8 26.4 16 26.4zm5.8-7.8c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2-.2.3-.8 1-1 1.2-.2.2-.4.2-.7.1-.3-.2-1.4-.5-2.6-1.6-1-.9-1.6-1.9-1.8-2.2-.2-.3 0-.5.1-.7l.5-.6c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.6l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.6.1-.9.4-.3.3-1.2 1.1-1.2 2.7s1.2 3.2 1.4 3.4c.2.2 2.4 3.6 5.8 5 .8.3 1.4.5 1.9.7.8.2 1.5.2 2.1.1.6-.1 1.9-.8 2.2-1.5.3-.7.3-1.4.2-1.5-.1-.2-.3-.3-.6-.4z"/></svg></span></a>
+<script src="site.js"></script>
+<script src="burs.js"></script>
+</body>
+</html>
