@@ -19,7 +19,7 @@
 <link rel="icon" href="assets/brand/sk-logo.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Newsreader:wght@500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
 <!-- Google Analytics 4: sayfa adresi #b=… bağlantısı olmadan gönderilir -->
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-HCCFZBCJ3K"></script>
@@ -29,8 +29,9 @@
   .hdr .right .pill-btn { display: inline-flex; }
   .b-hero { text-align: center; padding: 40px 20px 0; }
   .b-hero .eyebrow { display: inline-flex; height: 32px; align-items: center; padding: 0 14px; border-radius: 999px; background: var(--c-blue); color: var(--c-blue-ink); font-size: 13.5px; font-weight: 500; letter-spacing: .01em; text-transform: none; }
-  .b-hero h1 { margin: 18px auto 0; max-width: 780px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.06; letter-spacing: -.035em; font-weight: 500; }
-  .b-hero h1 span { color: var(--muted); }
+  .b-hero h1.eyebrow { margin: 0; height: auto; min-height: 32px; padding: 6px 14px; line-height: 1.3; }
+  .b-hero .slogan { margin: 18px auto 0; max-width: 780px; font-size: clamp(32px, 4.4vw, 56px); line-height: 1.06; letter-spacing: -.035em; font-weight: 500; }
+  .b-hero .slogan span { color: var(--muted); }
   .b-hero .lead { margin: 18px auto 0; max-width: 620px; font-size: 18px; line-height: 1.55; color: var(--ink-2); }
   .b-facts { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; margin: 22px auto 0; max-width: 680px; }
   .b-facts span { display: inline-flex; align-items: center; height: 34px; padding: 0 14px; border-radius: 999px; background: #fff; border: 1px solid var(--line); font-size: 14px; color: var(--ink-2); }
@@ -129,13 +130,13 @@
 </head>
 <body>
 <header class="hdr">
-  <a class="brand" href="index.html"><img src="assets/brand/sk-logo.svg" alt="">SK Fen Bilimleri</a>
+  <a class="brand" href="index.html"><img src="assets/brand/sk-logo-120.png" alt="">SK Fen Bilimleri</a>
   <div class="right"><a class="pill-btn" href="#basvur">Ücretsiz Başvuru Yap</a></div>
 </header>
 <main>
 <section class="b-hero">
-  <span class="eyebrow">Bursluluk ve Akademik Keşif Günleri</span>
-  <h1>Bir sınavdan <span>çok daha fazlası.</span></h1>
+  <h1 class="eyebrow">Maltepe Bursluluk Sınavı 2026</h1>
+  <p class="slogan">Bir sınavdan <span>çok daha fazlası.</span></p>
   <p class="lead">Çocuğunuzun akademik güçlü yönlerini ve gelişim alanlarını keşfedin. Sınav sonucuna göre burs değerlendirmesi ve kişiye özel akademik geri bildirim fırsatı.</p>
   <div class="b-facts"><span><b>4–11.</b> sınıflar</span><span><b>Ücretsiz</b> başvuru</span><span id="tarihOzet"><b>Sınırlı</b> seans kapasitesi</span></div>
   <div class="actions"><a class="cta" href="#basvur">Ücretsiz Başvuru Yap</a></div>
