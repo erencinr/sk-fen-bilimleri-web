@@ -120,4 +120,30 @@
     else if (h.indexOf('mailto:') === 0) ga_olay('eposta_click', { sayfa: location.pathname });
     else if (h.indexOf('basvuru.html') >= 0) ga_olay('basvuru_cta', { sayfa: location.pathname, program: (h.split('program=')[1] || '').split('&')[0] });
   }, true);
+  // ---- Bursluluk: her sayfada kalıcı giriş (menü bağlantısı + sol altta düğme), sınavdan sonra kendiliğinden kalkar ----
+  (() => {
+    if (new Date() > new Date('2026-12-27T18:00:00+03:00')) return;
+    const sayfa = location.pathname.split('/').pop();
+    if (sayfa === 'bursluluk.html' || sayfa === 'tesekkurler.html') return;
+    const URL_ = 'bursluluk.html?utm_source=site&utm_medium=kalici&utm_campaign=bursluluk2026';
+    document.querySelectorAll('.nav, .mnav').forEach(n => {
+      if (n.querySelector('.nav-burs')) return;
+      const a = document.createElement('a'); a.href = URL_; a.className = 'nav-burs'; a.textContent = 'Bursluluk Sınavı';
+      n.insertBefore(a, n.firstChild);
+    });
+    const st = document.createElement('style');
+    st.textContent = `.nav-burs{color:#D33A2C!important;font-weight:600}
+@media (max-width:1400px){.nav .nav-burs{display:none}}
+.burs-fab{position:fixed;left:22px;bottom:22px;z-index:40;display:flex;align-items:center;gap:10px;height:54px;padding:0 20px 0 8px;border-radius:999px;background:#D33A2C;color:#fff;font:600 15px/1.15 var(--sans,sans-serif);text-decoration:none;box-shadow:0 12px 28px -12px rgba(211,58,44,.9);transition:transform .2s}
+.burs-fab:hover{transform:translateY(-2px)}
+.burs-fab .ik{flex:none;width:38px;height:38px;border-radius:50%;background:rgba(255,255,255,.2);display:grid;place-items:center}
+.burs-fab small{display:block;font-weight:500;font-size:12px;opacity:.85}
+@media (max-width:760px){.burs-fab{left:14px;bottom:14px;height:54px;padding-right:16px;font-size:14px}}
+@media print{.burs-fab{display:none}}`;
+    document.head.appendChild(st);
+    const f = document.createElement('a'); f.className = 'burs-fab'; f.href = URL_; f.setAttribute('aria-label', 'Bursluluk sınavı başvurusu, 26–27 Aralık');
+    f.innerHTML = '<span class="ik"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 10L12 5 2 10l10 5 10-5z"/><path d="M6 12v5c3 2 9 2 12 0v-5"/></svg></span><span>Bursluluk başvurusu<small>26–27 Aralık · ücretsiz</small></span>';
+    document.body.appendChild(f);
+    document.addEventListener('click', e => { const a = e.target.closest && e.target.closest('.burs-fab, .nav-burs'); if (a && window.gtag) gtag('event', 'burs_kalici_click', { yer: a.classList.contains('burs-fab') ? 'dugme' : 'menu', sayfa: location.pathname }); });
+  })();
 })();
