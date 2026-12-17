@@ -66,7 +66,7 @@
   .sk .bar2 { height: 6px; border-radius: 6px; background: #EFEFEC; overflow: hidden; } .sk .bar2 i { display: block; height: 100%; background: var(--navy); border-radius: 6px; } .sk.full .bar2 i { background: #C2412F; }
   .sk .n { display: flex; justify-content: space-between; margin-top: 6px; font-size: 12.5px; color: var(--ink-2); }
   .st-Telefon, .st-Seans { background: var(--blue); color: var(--blue-ink); } .st-Katıldı, .st-Kesin { background: var(--green); color: var(--green-ink); } .st-Katılmadı, .st-Olumsuz, .st-İptal { background: var(--coral); color: var(--coral-ink); } .st-Sonuç, .st-Görüşme { background: var(--lilac); color: var(--lilac-ink); } .st-Bekleme { background: #EFEFEC; color: var(--ink-2); }
-  .seans-tab td input, .seans-tab td select { min-width: 0; padding: 6px 8px; } .seans-tab td { padding: 6px; } .seans-tab [data-k=id] { width: 64px; } .seans-tab [data-k=sinif] { width: 64px; }
+  .seans-tab td input, .seans-tab td select { min-width: 0; padding: 6px 8px; } .seans-tab td { padding: 6px; } .seans-tab [data-k=id] { width: 64px; } .seans-tab [data-k=sinif] { width: 84px; }
   .drawer.genis { width: min(900px, 100%); }
 
   @media (max-width: 760px) { .top { height: auto; min-height: 56px; flex-wrap: wrap; padding: 8px 12px; row-gap: 6px; } .brand small { display: none; } th:nth-child(5), td:nth-child(5), th:nth-child(6), td:nth-child(6) { display: none; } .grid2 { grid-template-columns: 1fr; } .kv { grid-template-columns: 1fr; gap: 2px; } .tabs button { padding: 0 10px; } }
@@ -250,17 +250,18 @@
   const B = { ozet: null, kayitlar: [], durumF: '', seansF: '', takip: false };
   const AYLAR = ['Oca', 'Şub', 'Mar', 'Nis', 'May', 'Haz', 'Tem', 'Ağu', 'Eyl', 'Eki', 'Kas', 'Ara'];
   const sTarih = s => { const [y, a, g] = String(s.tarih).split('-').map(Number); return `${g} ${AYLAR[a - 1]} · ${String(s.saat).replace(':', '.')}`; };
-  const seansAd = id => { const s = B.ozet && B.ozet.seanslar.find(x => x.id === id); return s ? `${sTarih(s)} · ${s.sinif}. sınıf` : (id || '—'); };
+  const sSinif = s => s.sinif === 'karma' ? 'tüm sınıflar' : s.sinif + '. sınıf';
+  const seansAd = id => { const s = B.ozet && B.ozet.seanslar.find(x => x.id === id); return s ? `${sTarih(s)} · ${sSinif(s)}` : (id || '—'); };
   const bDurum = (cls, msg) => { const d = $('#bdurum'); d.className = 'status ' + cls; d.textContent = msg; };
   async function bursYukle() {
     bDurum('', 'Yükleniyor…');
     try {
       B.ozet = await api('/crm/burs/ozet');
       document.querySelectorAll('#burs .yonetici').forEach(x => x.classList.toggle('hidden', !B.ozet.yonetici));
-      const bs = $('#bseans'), cs = bs.value; bs.innerHTML = '<option value="">Tüm seanslar</option>' + B.ozet.seanslar.map(s => `<option value="${esc(s.id)}">${esc(sTarih(s))} · ${esc(s.sinif)}. sınıf</option>`).join(''); bs.value = B.seansF || cs;
+      const bs = $('#bseans'), cs = bs.value; bs.innerHTML = '<option value="">Tüm seanslar</option>' + B.ozet.seanslar.map(s => `<option value="${esc(s.id)}">${esc(sTarih(s))} · ${esc(sSinif(s))}</option>`).join(''); bs.value = B.seansF || cs;
       const sn = $('#bsinif'), c2 = sn.value; sn.innerHTML = '<option value="">Tüm sınıflar</option>' + ['4', '5', '6', '7', '8', '9', '10', '11'].map(x => `<option value="${x}">${x}. sınıf</option>`).join(''); sn.value = c2;
       const ba = $('#batanan'), c3 = ba.value; ba.innerHTML = '<option value="">Tüm kayıt uzmanları</option><option value="-">Atanmamış</option>' + S.ekip.map(e => `<option value="${esc(e)}">${esc(e)}</option>`).join(''); ba.value = c3;
-      $('#bSeans').innerHTML = B.ozet.seanslar.map(s => { const y = s.kontenjan ? Math.min(100, Math.round(100 * s.dolu / s.kontenjan)) : 100; return `<div class="sk ${B.seansF === s.id ? 'on' : ''} ${s.dolu >= s.kontenjan ? 'full' : ''} ${s.aktif ? '' : 'pasif'}" data-s="${esc(s.id)}"><div class="t">${s.sinif}. sınıf${s.aktif ? '' : ' · kapalı'}</div><b>${esc(sTarih(s))}</b><div class="bar2"><i style="width:${y}%"></i></div><div class="n"><span>${s.dolu} / ${s.kontenjan}</span><span>${s.bekleyen ? s.bekleyen + ' bekleyen' : ''}</span></div></div>`; }).join('');
+      $('#bSeans').innerHTML = B.ozet.seanslar.filter(s => s.aktif || s.dolu || s.bekleyen).map(s => { const y = s.kontenjan ? Math.min(100, Math.round(100 * s.dolu / s.kontenjan)) : 100; return `<div class="sk ${B.seansF === s.id ? 'on' : ''} ${s.dolu >= s.kontenjan ? 'full' : ''} ${s.aktif ? '' : 'pasif'}" data-s="${esc(s.id)}"><div class="t">${esc(sSinif(s))}${s.aktif ? '' : ' · kapalı'}</div><b>${esc(sTarih(s))}</b><div class="bar2"><i style="width:${y}%"></i></div><div class="n"><span>${s.dolu} / ${s.kontenjan}</span><span>${s.bekleyen ? s.bekleyen + ' bekleyen' : ''}</span></div></div>`; }).join('');
       await bursListe();
     } catch (e) { bDurum('err', e.message); }
   }
@@ -300,7 +301,7 @@
   }
   function bursDetay(j) {
     const k = j.kayit, kay = o => Object.entries(o || {}).map(([a, b]) => `${esc(a)}: ${esc(b)}`).join(' · ') || '—';
-    const seansSec = B.ozet.seanslar.filter(s => s.sinif === k.sinif).map(s => `<option value="${esc(s.id)}" ${s.id === k.seans_id ? 'selected' : ''}>${esc(sTarih(s))} (${s.dolu}/${s.kontenjan})</option>`).join('');
+    const seansSec = B.ozet.seanslar.filter(s => (s.sinif === k.sinif || s.sinif === 'karma') && (s.aktif || s.id === k.seans_id)).map(s => `<option value="${esc(s.id)}" ${s.id === k.seans_id ? 'selected' : ''}>${esc(sTarih(s))} (${s.dolu}/${s.kontenjan})</option>`).join('');
     const tutmuyor = k.bekleme || ['İptal', 'Olumsuz'].includes(k.durum);
     dr.innerHTML = `<button class="btn ghost small close" id="dkapat" type="button">Kapat ✕</button>
       <h2>${esc(k.ogrenci_adi)}</h2><div class="muted small">${esc(k.no)} · ${esc(tarihTR(k.olusturma))}</div>
@@ -325,7 +326,7 @@
   }
   $('#bseansDuzen').onclick = () => {
     dr.classList.add('open', 'genis'); scrim.classList.add('on');
-    const satir = s => `<tr><td><input data-k="id" value="${esc(s.id || '')}" ${s.id ? 'readonly' : ''} placeholder="s12"></td><td><input data-k="tarih" type="date" value="${esc(s.tarih || '')}"></td><td><input data-k="saat" type="time" value="${esc(s.saat || '')}"></td><td><select data-k="sinif">${['4', '5', '6', '7', '8', '9', '10', '11'].map(x => `<option ${s.sinif === x ? 'selected' : ''}>${x}</option>`).join('')}</select></td><td><input data-k="kontenjan" type="number" min="0" value="${esc(s.kontenjan ?? '')}" style="width:80px"></td><td><input data-k="aktif" type="checkbox" ${s.aktif === 0 ? '' : 'checked'} style="width:auto"></td><td class="small muted">${s.id ? s.dolu + ' dolu' : ''}</td><td><button class="btn small" type="button" data-kaydet>Kaydet</button></td></tr>`;
+    const satir = s => `<tr><td><input data-k="id" value="${esc(s.id || '')}" ${s.id ? 'readonly' : ''} placeholder="s12"></td><td><input data-k="tarih" type="date" value="${esc(s.tarih || '')}"></td><td><input data-k="saat" type="time" value="${esc(s.saat || '')}"></td><td><select data-k="sinif">${['karma', '4', '5', '6', '7', '8', '9', '10', '11'].map(x => `<option value="${x}" ${(s.sinif || 'karma') === x ? 'selected' : ''}>${x === 'karma' ? 'Tümü' : x}</option>`).join('')}</select></td><td><input data-k="kontenjan" type="number" min="0" value="${esc(s.kontenjan ?? '')}" style="width:80px"></td><td><input data-k="aktif" type="checkbox" ${s.aktif === 0 ? '' : 'checked'} style="width:auto"></td><td class="small muted">${s.id ? s.dolu + ' dolu' : ''}</td><td><button class="btn small" type="button" data-kaydet>Kaydet</button></td></tr>`;
     const ciz = () => { dr.innerHTML = `<button class="btn ghost small close" id="dkapat" type="button">Kapat ✕</button><h2>Seanslar</h2><p class="muted small">Tarih, saat ve kontenjan değişiklikleri formda hemen görünür. Kapalı seanslar formda gösterilmez.</p>
       <div style="overflow-x:auto"><table class="seans-tab" style="min-width:0"><thead><tr><th>Kod</th><th>Tarih</th><th>Saat</th><th>Sınıf</th><th>Kontenjan</th><th>Açık</th><th></th><th></th></tr></thead><tbody>${B.ozet.seanslar.map(satir).join('')}${satir({})}</tbody></table></div><div class="status" id="sdurum"></div>`;
       $('#dkapat').onclick = kapat; };
