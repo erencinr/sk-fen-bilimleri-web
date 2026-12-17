@@ -13,6 +13,7 @@
   const tarihYaz = (t, gunlu = true) => { const [y, a, g] = String(t || '').split('-').map(Number); if (!y) return ''; const d = new Date(Date.UTC(y, a - 1, g)); return `${g} ${AYLAR[a - 1]} ${y}${gunlu ? ' ' + GUNLER[d.getUTCDay()] : ''}`; };
   const saatYaz = s => String(s || '').replace(':', '.');
   const sinifYaz = s => s + '. sınıf';
+  const seansSinifYaz = s => s === 'karma' ? 'Tüm sınıflar' : sinifYaz(s) + ' seansı';
 
   // ---- Kaynak (UTM / QR): yalnız pazarlama parametreleri, kişisel veri yok ----
   const ALAN = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'qr'];
@@ -45,9 +46,9 @@
   function seansCiz(secili) {
     const box = $('#seansList'), sinif = (form.querySelector('[name=sinif]:checked') || {}).value;
     if (SEANSLAR === null) { box.innerHTML = '<p class="hint">Seanslar şu an yüklenemedi. Sayfayı yenileyin ya da WhatsApp’tan bize yazın.</p>'; return; }
-    const l = SEANSLAR.filter(s => s.sinif === sinif);
+    const l = SEANSLAR.filter(s => s.sinif === sinif || s.sinif === 'karma');
     if (!l.length) { box.innerHTML = '<p class="hint">Bu sınıf için açık seans bulunmuyor. WhatsApp’tan bize yazabilirsiniz.</p>'; return; }
-    box.innerHTML = l.map(s => `<label class="seans ${s.acik ? '' : 'dolu'}"><input type="radio" name="seans_id" value="${esc(s.id)}" data-dolu="${s.acik ? '' : '1'}"${secili === s.id || l.length === 1 && s.acik ? ' checked' : ''}><span class="rd"></span><span><b>${esc(tarihYaz(s.tarih))} · ${esc(saatYaz(s.saat))}</b><small>${esc(sinifYaz(s.sinif))} seansı</small></span><span class="tag ${s.acik && s.kalan != null ? 'az' : ''}">${s.acik ? (s.kalan != null ? 'Son ' + s.kalan + ' yer' : 'Yer var') : 'Dolu · bekleme listesi'}</span></label>`).join('');
+    box.innerHTML = l.map(s => `<label class="seans ${s.acik ? '' : 'dolu'}"><input type="radio" name="seans_id" value="${esc(s.id)}" data-dolu="${s.acik ? '' : '1'}"${secili === s.id || l.length === 1 && s.acik ? ' checked' : ''}><span class="rd"></span><span><b>${esc(tarihYaz(s.tarih))} · ${esc(saatYaz(s.saat))}</b><small>${esc(seansSinifYaz(s.sinif))}</small></span><span class="tag ${s.acik && s.kalan != null ? 'az' : ''}">${s.acik ? (s.kalan != null ? 'Son ' + s.kalan + ' yer' : 'Yer var') : 'Dolu · bekleme listesi'}</span></label>`).join('');
     beklemeGuncelle();
   }
   const seciliSeans = () => form.querySelector('[name=seans_id]:checked');
